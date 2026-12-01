@@ -63,21 +63,28 @@ in
       ${topBar}
       }
     '';
-    settings.default_layout = "compact-top";
-    # Plain rectangular tabs instead of arrow-shaped separators.
-    settings.simplified_ui = true;
-    settings.show_startup_tips = false;
-    settings.show_release_notes = false;
+    settings = {
+      default_layout = "compact-top";
+      # Plain rectangular tabs instead of arrow-shaped separators.
+      simplified_ui = true;
+      show_startup_tips = false;
+      show_release_notes = false;
 
-    # $SHELL is unreliable in some contexts, so pin it. mkDefault lets
-    # another home override it with a plain assignment.
-    settings.default_shell = lib.mkDefault "zsh";
+      # $SHELL is unreliable in some contexts, so pin it. mkDefault lets
+      # another home override it with a plain assignment.
+      default_shell = lib.mkDefault "zsh";
 
-    # Start locked so zellij never steals zsh/nvim keybinds; Ctrl g unlocks.
-    settings.default_mode = "locked";
+      # Start locked so zellij never steals zsh/nvim keybinds; Ctrl g unlocks.
+      default_mode = "locked";
 
-    # No borders around panes.
-    settings.pane_frames = false;
+      # No borders around panes.
+      pane_frames = false;
+    };
+
+    themes.stylix.themes.default = {
+      list_selected.background = lib.mkForce c.base02;
+      text_selected.background = lib.mkForce c.base02;
+    };
 
     extraConfig = ''
       keybinds clear-defaults=true {

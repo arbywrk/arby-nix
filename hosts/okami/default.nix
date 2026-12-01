@@ -57,6 +57,14 @@
   # mosh-server for incoming `mosh`; opens UDP 60000-61000.
   programs.mosh.enable = true;
 
+  # System-level NH_FLAKE so nh still finds this flake even if the Home Manager
+  # generation is broken/empty (HM also sets it; needed for wsl + nixd).
+  # Cleanup stays in HM (programs.nh.clean) and nix.gc.
+  programs.nh = {
+    enable = true;
+    flake = "/home/arby/.config/nix-config";
+  };
+
   virtualisation.docker.enable = true;
 
   time.timeZone = "Europe/Bucharest";
