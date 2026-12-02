@@ -12,7 +12,6 @@
     ../../modules/home-manager/desktop/cosmic.nix
     ../../modules/home-manager/desktop/ghostty.nix
     ../../modules/home-manager/desktop/gnome.nix
-    ../../modules/home-manager/desktop/plasma.nix
     ../../modules/home-manager/desktop/wezterm.nix
     ../../modules/home-manager/desktop/zen-browser.nix
     ../../modules/home-manager/desktop/librewolf.nix

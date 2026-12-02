@@ -5,7 +5,6 @@
     ../../modules/nixos/desktop/gdm.nix
     ../../modules/nixos/desktop/gnome.nix
     ../../modules/nixos/desktop/cosmic.nix
-    ../../modules/nixos/desktop/plasma.nix
     ../../modules/nixos/university
     ../../modules/nixos/desktop/ladybird.nix
   ];
