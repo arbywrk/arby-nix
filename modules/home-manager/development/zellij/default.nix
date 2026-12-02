@@ -82,7 +82,7 @@ in
     };
 
     themes.stylix.themes.default = {
-      list_selected.background = lib.mkForce c.base02;
+      # list_selected.background = lib.mkForce c.base02;
       text_selected.background = lib.mkForce c.base02;
     };
 
