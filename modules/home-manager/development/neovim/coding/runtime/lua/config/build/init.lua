@@ -50,4 +50,41 @@ function M.select(force)
   return current
 end
 
+-----------------------------------------------------------------------
+-- Actions (bound in core/keymaps.lua)
+-----------------------------------------------------------------------
+
+-- Runs one step (build/flash/clean) of the current profile in a plain
+-- built-in terminal: a bottom split, left open after exit so output and
+-- errors stay visible.
+function M.run(step)
+  local profile = M.select(false)
+
+  if not profile then
+    return
+  end
+
+  local step_cfg = profile[step]
+
+  if not step_cfg or not step_cfg.command then
+    vim.notify(("Profile %q has no %s step"):format(profile.name or "?", step), vim.log.levels.WARN)
+    return
+  end
+
+  local cmd = vim.list_extend({ step_cfg.command }, step_cfg.args or {})
+  local root = vim.fs.root(0, ".git") or vim.fn.getcwd()
+
+  vim.cmd("botright split")
+  vim.fn.jobstart(cmd, { term = true, cwd = root })
+  vim.cmd("startinsert")
+end
+
+function M.select_profile()
+  local profile = M.select(true)
+
+  if profile then
+    vim.notify("Build profile: " .. (profile.name or "?"))
+  end
+end
+
 return M

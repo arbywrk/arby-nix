@@ -63,8 +63,6 @@ in
       vim.g.nixd_nixos_options_expr = vim.g.nixd_flake .. [[.nixosConfigurations.okami.options]]
       vim.g.nixd_home_manager_options_expr = vim.g.nixd_flake .. [[.homeConfigurations.wsl.options]]
       vim.g.nixd_flake_parts_options_expr = [[(((import ${inputs.flake-parts}/flake.nix).outputs { nixpkgs-lib.lib = import ${inputs.nixpkgs}/lib; }).lib.evalFlakeModule { inputs.self.outPath = "/nixd"; } { }).options]]
-
-      require("coding.keymaps")
     '';
   };
 

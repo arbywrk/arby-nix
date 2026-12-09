@@ -12,6 +12,8 @@ in
   (luaPlugin p.luasnip "require('luasnip.loaders.from_lua').lazy_load({ paths = { '${runtime}/luasnippets' } })")
   (luaPlugin p.blink-cmp (file "blink-cmp"))
   (luaPlugin p.nvim-lspconfig (file "lsp"))
-  (luaPlugin p.lualine-nvim (file "lualine"))
+  (luaPlugin nvimLib.lualine (file "lualine"))
   (luaPlugin p.typst-preview-nvim (file "typst-preview"))
+  # For <leader>fb (core/format.lua); no setup, so it uses tinymist's formatter.
+  p.conform-nvim
 ]

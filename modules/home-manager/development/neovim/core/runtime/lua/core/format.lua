@@ -1,8 +1,13 @@
-local keymap = require("core.util.keymap")
+local M = {}
 
-keymap.map({ "n", "x" }, "<leader>ff", function()
+function M.format_buffer()
   require("conform").format({ async = true, lsp_format = "fallback" })
-end, "[F]ormat [B]uffer")
+end
+
+function M.format_toggle_trim()
+  vim.b.trim_on_save = vim.b.trim_on_save == false
+  vim.notify("Trim on save: " .. (vim.b.trim_on_save and "ON" or "OFF"))
+end
 
 vim.api.nvim_create_autocmd("BufWritePre", {
   group = vim.api.nvim_create_augroup("trim-on-save", { clear = true }),
@@ -17,7 +22,4 @@ vim.api.nvim_create_autocmd("BufWritePre", {
   end,
 })
 
-keymap.map("n", "<leader>ftt", function()
-  vim.b.trim_on_save = vim.b.trim_on_save == false
-  vim.notify("Trim on save: " .. (vim.b.trim_on_save and "ON" or "OFF"))
-end, "[F]ormat [T]oggle [T]rim")
+return M

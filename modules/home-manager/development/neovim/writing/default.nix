@@ -37,7 +37,6 @@ let
       vim.g.fletcher_version = "${pkgs.typstPackages.fletcher.version}"
 
       require("writing.options")
-      require("writing.keymaps")
     '';
 
     wrapperArgs = [

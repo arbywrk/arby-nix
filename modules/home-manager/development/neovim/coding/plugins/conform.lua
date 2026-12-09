@@ -1,17 +1,8 @@
--- Format-on-save + manual format, dispatching to real formatter binaries
--- per filetype (mostly from neovim/packages.nix; rustfmt and zigfmt need
--- the project's toolchain on PATH). Setup options:
+-- What <leader>fb (core/keymaps.lua) runs per filetype: real formatter
+-- binaries, mostly from neovim/packages.nix (rustfmt and zigfmt need the
+-- project's toolchain on PATH). Nothing formats on save; core/format.lua
+-- only trims whitespace there. Setup options:
 -- https://github.com/stevearc/conform.nvim#setup
-local keymap = require("core.util.keymap")
-
-keymap.map("", "<leader>f", function()
-  require("conform").format({ async = true })
-end, "[F]ormat buffer")
-
-keymap.map("n", "<leader>uf", function()
-  vim.b.disable_autoformat = not vim.b.disable_autoformat
-  print("Format-on-save: " .. (vim.b.disable_autoformat and "off" or "on"))
-end, "Toggle [U]I: [F]ormat-on-save")
 
 -- Fall back to 2-space indents only when the project has no style config of
 -- its own -- CLI flags would override it otherwise.
@@ -23,9 +14,6 @@ local function unless_configured(config_files, fallback_args)
     return fallback_args
   end
 end
-
--- sqlfluff takes ~0.6s (Python startup).
-local slow_fts = { sql = true }
 
 require("conform").setup({
   notify_on_error = false,
@@ -69,18 +57,4 @@ require("conform").setup({
   },
   -- A listed formatter that isn't installed falls back to the LSP's.
   default_format_opts = { lsp_format = "fallback" },
-  format_on_save = function(bufnr)
-    if vim.b[bufnr].disable_autoformat or slow_fts[vim.bo[bufnr].filetype] then
-      return
-    end
-    return { timeout_ms = 500 }
-  end,
-  -- Slow formatters run after the write instead, then save again, so
-  -- saving never blocks on them.
-  format_after_save = function(bufnr)
-    if vim.b[bufnr].disable_autoformat or not slow_fts[vim.bo[bufnr].filetype] then
-      return
-    end
-    return {}
-  end,
 })

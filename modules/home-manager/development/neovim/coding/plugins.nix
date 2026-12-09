@@ -20,7 +20,7 @@ in
   (luaPlugin p.blink-cmp (file "blink-cmp"))
   (luaPlugin p.lazydev-nvim "require('lazydev').setup({ library = { 'nvim-dap-ui' } })")
   (luaPlugin p.nvim-lspconfig (file "lsp"))
-  (luaPlugin p.lualine-nvim (file "lualine"))
+  (luaPlugin nvimLib.lualine (file "lualine"))
   (luaPlugin p.nvim-colorizer-lua (file "colorizer"))
   (luaPlugin p.conform-nvim (file "conform"))
   (luaPlugin p.crates-nvim (file "crates"))

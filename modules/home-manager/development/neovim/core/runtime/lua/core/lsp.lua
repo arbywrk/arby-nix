@@ -2,8 +2,8 @@
 -- :help lsp-config) -- not nvim-lspconfig's older `require('lspconfig').x.setup{}`
 -- pattern you'll see in most tutorials. Per-server settings tables are the
 -- same shape either way; see :help lsp-quickstart and each server's own docs.
--- Profiles call M.enable() with their servers; the attach keymaps are shared.
-local keymap = require("core.util.keymap")
+-- Profiles call M.enable() with their servers; the attach keymaps are shared
+-- (core/keymaps.lua).
 local attach_group = vim.api.nvim_create_augroup("user-lsp-attach", { clear = true })
 local highlight_group = vim.api.nvim_create_augroup("user-lsp-highlight", { clear = false })
 local detach_group = vim.api.nvim_create_augroup("user-lsp-detach", { clear = false })
@@ -11,33 +11,12 @@ local detach_group = vim.api.nvim_create_augroup("user-lsp-detach", { clear = fa
 vim.api.nvim_create_autocmd("LspAttach", {
   group = attach_group,
   callback = function(event)
-    local map = function(keys, func, desc, mode)
-      keymap.buffer_map(event.buf, mode or "n", keys, func, "LSP: " .. desc)
-    end
-
-    map("gd", require("fzf-lua").lsp_definitions, "[G]oto [D]efinition")
-    map("gr", require("fzf-lua").lsp_references, "[G]oto [R]eferences")
-    map("gI", require("fzf-lua").lsp_implementations, "[G]oto [I]mplementation")
-    map("<leader>rn", vim.lsp.buf.rename, "[R]e[n]ame")
-    map("<leader>ca", vim.lsp.buf.code_action, "[C]ode [A]ction", { "n", "x" })
-    map("gD", vim.lsp.buf.declaration, "[G]oto [D]eclaration")
-
-    -- [I]nspect: lowercase pops up a float and leaves the cursor in place,
-    -- uppercase jumps. Peek floats are real windows: edit, gd, or :q them.
-    local peek = require("goto-preview")
-    map("<leader>ih", vim.lsp.buf.hover, "[H]over docs")
-    map("<leader>is", vim.lsp.buf.signature_help, "[S]ignature help")
-    map("<leader>ie", vim.diagnostic.open_float, "[E]rror / diagnostic under cursor")
-    map("<leader>id", peek.goto_preview_definition, "Peek [D]efinition")
-    map("<leader>it", peek.goto_preview_type_definition, "Peek [T]ype definition")
-    map("<leader>iT", require("fzf-lua").lsp_typedefs, "Jump to [T]ype definition")
-    map("<leader>ii", peek.goto_preview_implementation, "Peek [I]mplementation")
-    map("<leader>iq", peek.close_all_win, "[Q]uit all peek windows")
-
     local client = vim.lsp.get_client_by_id(event.data.client_id)
     if not client then
       return
     end
+
+    require("core.keymaps").lsp(event.buf, client)
 
     if client:supports_method(vim.lsp.protocol.Methods.textDocument_documentHighlight) then
       vim.api.nvim_clear_autocmds({ group = highlight_group, buffer = event.buf })
@@ -67,12 +46,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
           })
         end,
       })
-    end
-
-    if client:supports_method(vim.lsp.protocol.Methods.textDocument_inlayHint) then
-      map("<leader>ui", function()
-        vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = event.buf }))
-      end, "Toggle [I]nlay Hints")
     end
   end,
 })

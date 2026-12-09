@@ -1,6 +1,6 @@
 -- Shows a popup of available keymaps after a leader/prefix key, built from
--- the `desc` on each vim.keymap.set() call throughout this config plus the
--- group labels declared in `spec` below. Docs: :help which-key.nvim
+-- each mapping's `desc` and the group labels, all in core/keymaps.lua.
+-- Docs: :help which-key.nvim
 require("which-key").setup({
   icons = {
     -- set icon mappings to true if you have a Nerd Font
@@ -37,17 +37,5 @@ require("which-key").setup({
       F11 = "<F11>",
       F12 = "<F12>",
     },
-  },
-
-  -- Groups both profiles use; each profile adds its own via which-key.add().
-  spec = {
-    { "<leader>c", group = "[C]ode", mode = { "n", "x" } },
-    { "<leader>r", group = "[R]ename" },
-    { "<leader>s", group = "[S]earch" },
-    { "<leader>w", group = "[W]indow" },
-    { "<leader>b", group = "[B]uffer" },
-    { "<leader>u", group = "[U]I / Toggle" },
-    { "<leader>g", group = "[G]it" },
-    { "<leader>i", group = "[I]nspect (LSP)" },
   },
 })

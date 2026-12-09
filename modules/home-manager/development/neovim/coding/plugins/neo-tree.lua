@@ -1,13 +1,10 @@
-local keymap = require("core.util.keymap")
-
-keymap.map("n", "<leader>\\", ":Neotree toggle<CR>", "NeoTree reveal", { silent = true })
-
 require("neo-tree").setup({
   use_popups_for_input = false,
   filesystem = {
     window = {
       position = "right",
       mappings = {
+        -- The key that opens it (core/keymaps.lua) also closes it.
         ["<leader>\\"] = "close_window",
       },
     },
