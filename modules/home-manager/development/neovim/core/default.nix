@@ -64,5 +64,6 @@ in
 
     require("core.options")
     require("core.keymaps")
+    require("core.format")
   '';
 }

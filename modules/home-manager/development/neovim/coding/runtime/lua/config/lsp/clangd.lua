@@ -100,10 +100,6 @@ function M.on_attach(client, bufnr)
     return
   end
 
-  -- Format-on-save for C/C++ goes through conform's "_" LSP path
-  -- (coding/plugins/conform.lua) instead of a bespoke autocmd here, so it's
-  -- subject to the same toggle as every other filetype.
-
   local style_file = find_style_file(bufnr)
   local style = style_file and read_style_file(style_file) or {}
   local indent_width = style.indent_width or 2
