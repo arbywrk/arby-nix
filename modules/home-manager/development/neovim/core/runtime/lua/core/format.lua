@@ -10,7 +10,7 @@ function M.format_toggle_trim()
 end
 
 vim.api.nvim_create_autocmd("BufWritePre", {
-  group = vim.api.nvim_create_augroup("trim-on-save", { clear = true }),
+  group = vim.api.nvim_create_augroup("my-trim-on-save", { clear = true }),
   callback = function(event)
     if vim.b[event.buf].trim_on_save == false then
       return

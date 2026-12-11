@@ -27,6 +27,7 @@ end
 local groups = require("which-key").add
 local fzf = require("fzf-lua")
 local format = require("core.format")
+local diagnostics = require("core.diagnostics")
 
 ------------------------------------------------------------------------
 -- Editing
@@ -152,6 +153,8 @@ bind({
   { "<leader>fb", format.format_buffer, "[F]ormat [B]uffer", mode = { "n", "x" } },
   { "<leader>ftt", format.format_toggle_trim, "[F]ormat [T]oggle [T]rim" },
   { "<leader>ut", toggle_background, "[U]I [T]heme light/dark" },
+  { "<leader>ud", diagnostics.cycle_style, "[U]I [D]iagnostics style" },
+  { "<leader>uz", diagnostics.toggle_zen_style, "[U]I [Z]en (hide diagnostics)" },
 })
 
 ------------------------------------------------------------------------

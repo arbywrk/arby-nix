@@ -2,7 +2,7 @@
 -- through it).
 local M = {}
 
-local ns = vim.api.nvim_create_namespace("user-notifications")
+local ns = vim.api.nvim_create_namespace("my-notifications")
 
 local function records()
   local ok, notify = pcall(require, "notify")

@@ -66,13 +66,9 @@ vim.schedule(function()
   vim.opt.clipboard = "unnamedplus"
 end)
 
--- Full error text under the cursor's line only: end-of-line text would run
--- off-screen on long unwrapped lines.
-vim.diagnostic.config({ virtual_lines = { current_line = true } })
-
 -- Briefly highlight yanked text (try `yap`).
 vim.api.nvim_create_autocmd("TextYankPost", {
-  group = vim.api.nvim_create_augroup("user-highlight-yank", { clear = true }),
+  group = vim.api.nvim_create_augroup("my-highlight-yank", { clear = true }),
   callback = function()
     vim.hl.on_yank()
   end,

@@ -4,9 +4,9 @@
 -- same shape either way; see :help lsp-quickstart and each server's own docs.
 -- Profiles call M.enable() with their servers; the attach keymaps are shared
 -- (core/keymaps.lua).
-local attach_group = vim.api.nvim_create_augroup("user-lsp-attach", { clear = true })
-local highlight_group = vim.api.nvim_create_augroup("user-lsp-highlight", { clear = false })
-local detach_group = vim.api.nvim_create_augroup("user-lsp-detach", { clear = false })
+local attach_group = vim.api.nvim_create_augroup("my-lsp-attach", { clear = true })
+local highlight_group = vim.api.nvim_create_augroup("my-lsp-highlight", { clear = false })
+local detach_group = vim.api.nvim_create_augroup("my-lsp-detach", { clear = false })
 
 vim.api.nvim_create_autocmd("LspAttach", {
   group = attach_group,
@@ -63,7 +63,7 @@ local function warn_missing(server_name, cmd, filetypes, install_hint)
     return
   end
   vim.api.nvim_create_autocmd("FileType", {
-    group = vim.api.nvim_create_augroup("user-lsp-missing-" .. server_name, { clear = true }),
+    group = vim.api.nvim_create_augroup("my-lsp-missing-" .. server_name, { clear = true }),
     pattern = filetypes,
     once = true, -- one popup per session, not per buffer
     callback = function()
