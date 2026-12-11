@@ -1,4 +1,3 @@
-# Shared by Zen and LibreWolf.
 let
   # Extension id -> addons.mozilla.org slug.
   extensions = {
