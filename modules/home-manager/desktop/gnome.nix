@@ -1,13 +1,6 @@
-{
-  pkgs,
-  inputs,
-  config,
-  ...
-}:
+{ pkgs, ... }:
 
 {
-  imports = [ inputs.nix-flatpak.homeManagerModules.nix-flatpak ];
-
   home.packages = [
     pkgs.gnomeExtensions.caffeine
     pkgs.gnomeExtensions.glocalsend
@@ -30,24 +23,6 @@
       package = pkgs.morewaita-icon-theme;
     };
   };
-
-  services.flatpak = {
-    enable = true;
-    packages = [
-      "com.fastmail.Fastmail"
-      "io.ente.auth"
-    ];
-  };
-
-  # User Flatpaks export .desktop files to
-  # ~/.local/share/flatpak/exports/share, but that's not on GNOME Shell's
-  # XDG_DATA_DIRS by default -- without this, no Flatpak launcher shows
-  # up in the app grid. /var/lib/flatpak/... is the system-install
-  # equivalent, added for completeness though unused here.
-  xdg.systemDirs.data = [
-    "${config.home.homeDirectory}/.local/share/flatpak/exports/share"
-    "/var/lib/flatpak/exports/share"
-  ];
 
   dconf.settings = {
     "org/gnome/desktop/interface" = {

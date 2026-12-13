@@ -149,7 +149,7 @@ above for why.
   run ...`, so if the `flatpak` CLI isn't on `$PATH`, every Flatpak app is
   invisible even though it's fully installed. Check
   `services.flatpak.enable = true;` is set at the **NixOS** level
-  (`modules/nixos/desktop/gnome.nix`) — that's what nixpkgs' own flatpak
+  (`modules/nixos/desktop/flatpak.nix`) — that's what nixpkgs' own flatpak
   module uses to put `flatpak` on `$PATH`; home-manager's own
   `services.flatpak.enable` only installs the app, it doesn't add the CLI.
 - **A `home-manager switch` that touches `xdg.systemDirs.data`/`environment.d`

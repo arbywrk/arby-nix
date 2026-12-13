@@ -1,6 +1,0 @@
-{
-  ...
-}:
-{
-  programs.ladybird.enable = true;
-}

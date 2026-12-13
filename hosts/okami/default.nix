@@ -5,8 +5,8 @@
     ../../modules/nixos/desktop/gdm.nix
     ../../modules/nixos/desktop/gnome.nix
     ../../modules/nixos/desktop/cosmic.nix
+    ../../modules/nixos/desktop/flatpak.nix
     ../../modules/nixos/university
-    ../../modules/nixos/desktop/ladybird.nix
   ];
 
   nix.gc = {
