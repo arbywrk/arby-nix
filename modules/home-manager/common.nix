@@ -39,7 +39,10 @@
   };
 
   # Where self-updating installers put binaries.
-  home.sessionPath = [ "${config.home.homeDirectory}/.local/bin" ];
+  home.sessionPath = [
+    "${config.home.homeDirectory}/.local/bin"
+    "${config.home.homeDirectory}/.cargo/bin"
+  ];
 
   programs.nh = {
     enable = true;
