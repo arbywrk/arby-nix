@@ -1,5 +1,3 @@
--- Fuzzy finder (files, grep, buffers, LSP results, ...): the picker UI most
--- keys in core/keymaps.lua open. Keys inside the picker are set below.
 -- Setup options: https://github.com/ibhagwan/fzf-lua#customization
 local fzf = require("fzf-lua")
 
@@ -30,6 +28,19 @@ fzf.setup({
   grep = {
     rg_glob = true,
     hidden = true,
+    actions = {
+      ["ctrl-g"] = false,
+      ["ctrl-f"] = { fzf.actions.grep_lgreap },
+    },
+  },
+
+  lsp = {
+    workspace_symbols = {
+      actions = {
+        ["ctrl-g"] = false,
+        ["ctrl-f"] = { fzf.actions.sym_lsym },
+      },
+    },
   },
 
   git = {
