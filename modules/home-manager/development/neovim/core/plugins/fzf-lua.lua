@@ -69,10 +69,6 @@ fzf.setup({
       ["ctrl-n"] = "down",
       ["ctrl-p"] = "up",
 
-      -- Preview
-      ["ctrl-f"] = "preview-page-down",
-      ["ctrl-b"] = "preview-page-up",
-
       -- Multi-select
       ["alt-j"] = "toggle+down",
       ["alt-k"] = "toggle+up",
