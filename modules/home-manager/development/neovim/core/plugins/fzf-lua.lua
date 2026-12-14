@@ -30,7 +30,7 @@ fzf.setup({
     hidden = true,
     actions = {
       ["ctrl-g"] = false,
-      ["ctrl-f"] = { fzf.actions.grep_lgreap },
+      ["ctrl-f"] = { fzf.actions.grep_lgrep },
     },
   },
 
